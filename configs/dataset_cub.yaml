@@ -1,0 +1,29 @@
+project_root: /mnt/NAS/data/hl5757/diffalign_sd15
+dataset:
+  hf_name: dpdl-benchmark/caltech_birds2011
+  cache_dir: /mnt/NAS/data/hl5757/diffalign_sd15/data/raw/hf_cache
+  output_dir: /mnt/NAS/data/hl5757/diffalign_sd15/data/processed/cub_birds_v1
+  image_size: 512
+  bbox_padding: 0.10
+  train_per_class: 60
+  eval_per_class: 20
+  random_seed: 42
+  species:
+    - cardinal
+    - blue_jay
+    - american_goldfinch
+    - indigo_bunting
+    - painted_bunting
+    - red_winged_blackbird
+    - ruby_throated_hummingbird
+    - baltimore_oriole
+captions:
+  train_templates:
+    - "a wildlife photo of a {species_readable}"
+    - "a close-up wildlife photo of a {species_readable}"
+    - "a natural photo of a {species_readable}"
+    - "a bird photography shot of a {species_readable}"
+  eval_templates:
+    - "a realistic photo of a {species_readable}"
+    - "a detailed wildlife photo of a {species_readable}"
+    - "a high quality photograph of a {species_readable}"

@@ -1,0 +1,7 @@
+project_root: /mnt/NAS/data/hl5757/diffalign_sd15
+notes:
+  status: scaffold_only
+  description: >
+    Optional closer-to-DDPO stage with cached denoising-transition log-probs and
+    clipped importance-ratio updates. This file exists to keep the repo shape
+    complete, but v2 is intentionally not required for project success.

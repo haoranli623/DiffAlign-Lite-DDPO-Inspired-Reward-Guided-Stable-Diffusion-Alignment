@@ -1,0 +1,15 @@
+project_root: /mnt/NAS/data/hl5757/diffalign_sd15
+model:
+  model_id: runwayml/stable-diffusion-v1-5
+  inference_steps: 30
+  guidance_scale: 7.5
+evaluation:
+  prompts_path: /mnt/NAS/data/hl5757/diffalign_sd15/data/prompts/eval_prompts.jsonl
+  output_root: /mnt/NAS/data/hl5757/diffalign_sd15/outputs
+  num_seeds_per_prompt: 4
+  seed_start: 1000
+  max_prompts: 24
+metrics:
+  clip_model_id: openai/clip-vit-base-patch32
+  heldout_clip_model_id: openai/clip-vit-large-patch14
+  lpips_net: alex

@@ -1,0 +1,29 @@
+project_root: /mnt/NAS/data/hl5757/diffalign_sd15
+model:
+  model_id: runwayml/stable-diffusion-v1-5
+  image_size: 512
+rollout:
+  train_prompts_path: /mnt/NAS/data/hl5757/diffalign_sd15/data/prompts/train_prompts.jsonl
+  eval_prompts_path: /mnt/NAS/data/hl5757/diffalign_sd15/data/prompts/eval_prompts.jsonl
+  rollout_batch_size_per_gpu: 2
+  num_inference_steps: 20
+  guidance_scale: 7.5
+training:
+  output_root: /mnt/NAS/data/hl5757/diffalign_sd15/outputs/checkpoints
+  reward_log_root: /mnt/NAS/data/hl5757/diffalign_sd15/outputs/metrics
+  sample_root: /mnt/NAS/data/hl5757/diffalign_sd15/outputs/samples
+  learning_rate: 5.0e-5
+  weight_decay: 1.0e-2
+  gradient_accumulation_steps: 4
+  max_train_steps: 400
+  checkpoint_every: 100
+  sample_every: 50
+  reward_beta: 0.5
+  reward_weight_min: 0.5
+  reward_weight_max: 2.0
+  max_grad_norm: 1.0
+  seed: 42
+  save_image_limit: 8
+reward:
+  model_id: openai/clip-vit-base-patch32
+  heldout_model_id: openai/clip-vit-large-patch14

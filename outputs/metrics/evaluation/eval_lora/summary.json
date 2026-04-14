@@ -1,0 +1,7 @@
+{
+  "run_name": "eval_lora",
+  "clip_b32": 0.3404895178973675,
+  "clip_l14": 0.2972661542395751,
+  "lpips_diversity_at4": 0.771008591271109,
+  "clip_image_spread_at4": 0.09603177756071091
+}

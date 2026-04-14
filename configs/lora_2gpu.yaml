@@ -1,0 +1,34 @@
+project_root: /mnt/NAS/data/hl5757/diffalign_sd15
+model:
+  model_id: runwayml/stable-diffusion-v1-5
+  revision: null
+  image_size: 512
+  inference_steps: 30
+data:
+  manifest_path: /mnt/NAS/data/hl5757/diffalign_sd15/data/processed/cub_birds_v1/train_manifest.jsonl
+  eval_manifest_path: /mnt/NAS/data/hl5757/diffalign_sd15/data/processed/cub_birds_v1/eval_manifest.jsonl
+training:
+  output_root: /mnt/NAS/data/hl5757/diffalign_sd15/outputs/checkpoints
+  train_batch_size_per_gpu: 1
+  gradient_accumulation_steps: 2
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-2
+  max_train_steps: 1200
+  num_warmup_steps: 100
+  max_grad_norm: 1.0
+  checkpoint_every: 200
+  eval_every: 200
+  num_eval_prompts: 8
+  seed: 42
+  dataloader_num_workers: 4
+  lora_rank: 16
+  lora_alpha: 16
+  lora_dropout: 0.0
+  target_modules:
+    - to_q
+    - to_k
+    - to_v
+    - to_out.0
+paths:
+  train_prompts_path: /mnt/NAS/data/hl5757/diffalign_sd15/data/prompts/train_prompts.jsonl
+  eval_prompts_path: /mnt/NAS/data/hl5757/diffalign_sd15/data/prompts/eval_prompts.jsonl

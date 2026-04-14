@@ -1,0 +1,194 @@
+[
+  {
+    "prompt_id": "eval_american_goldfinch_0",
+    "species_slug": "american_goldfinch",
+    "reward_clip_gain_l14": -0.04675847291946411,
+    "reward_clip_gain_b32": -0.03415483236312866,
+    "diversity_drop_lpips": 0.11980567375818896,
+    "spread_drop_clip": -0.004095474878946945
+  },
+  {
+    "prompt_id": "eval_american_goldfinch_1",
+    "species_slug": "american_goldfinch",
+    "reward_clip_gain_l14": -0.051332056522369385,
+    "reward_clip_gain_b32": -0.04829537868499756,
+    "diversity_drop_lpips": 0.12862535317738855,
+    "spread_drop_clip": -0.010532458623250321
+  },
+  {
+    "prompt_id": "eval_american_goldfinch_2",
+    "species_slug": "american_goldfinch",
+    "reward_clip_gain_l14": -0.0460551381111145,
+    "reward_clip_gain_b32": -0.030236899852752686,
+    "diversity_drop_lpips": 0.1996098508437475,
+    "spread_drop_clip": -0.008092999458312988
+  },
+  {
+    "prompt_id": "eval_baltimore_oriole_0",
+    "species_slug": "baltimore_oriole",
+    "reward_clip_gain_l14": -0.007347136735916138,
+    "reward_clip_gain_b32": -0.021242260932922363,
+    "diversity_drop_lpips": 0.1092479328314464,
+    "spread_drop_clip": 0.023642679055531815
+  },
+  {
+    "prompt_id": "eval_baltimore_oriole_1",
+    "species_slug": "baltimore_oriole",
+    "reward_clip_gain_l14": -0.025177031755447388,
+    "reward_clip_gain_b32": -0.035991400480270386,
+    "diversity_drop_lpips": 0.1135120689868927,
+    "spread_drop_clip": 0.0003134608268737793
+  },
+  {
+    "prompt_id": "eval_baltimore_oriole_2",
+    "species_slug": "baltimore_oriole",
+    "reward_clip_gain_l14": -0.03925517201423645,
+    "reward_clip_gain_b32": -0.03537166118621826,
+    "diversity_drop_lpips": 0.13382422924041748,
+    "spread_drop_clip": -0.017755329608917236
+  },
+  {
+    "prompt_id": "eval_blue_jay_0",
+    "species_slug": "blue_jay",
+    "reward_clip_gain_l14": -0.007863849401473999,
+    "reward_clip_gain_b32": -0.01532796025276184,
+    "diversity_drop_lpips": 0.11729970574378967,
+    "spread_drop_clip": -0.010638276735941574
+  },
+  {
+    "prompt_id": "eval_blue_jay_1",
+    "species_slug": "blue_jay",
+    "reward_clip_gain_l14": -0.01931747794151306,
+    "reward_clip_gain_b32": -0.021074891090393066,
+    "diversity_drop_lpips": 0.09429542223612464,
+    "spread_drop_clip": -0.0015402535597483363
+  },
+  {
+    "prompt_id": "eval_blue_jay_2",
+    "species_slug": "blue_jay",
+    "reward_clip_gain_l14": -0.03159070014953613,
+    "reward_clip_gain_b32": -0.02327558398246765,
+    "diversity_drop_lpips": 0.10726594428221381,
+    "spread_drop_clip": 0.004053771495819092
+  },
+  {
+    "prompt_id": "eval_cardinal_0",
+    "species_slug": "cardinal",
+    "reward_clip_gain_l14": 0.03773096203804016,
+    "reward_clip_gain_b32": -0.004842638969421387,
+    "diversity_drop_lpips": 0.1454735894997914,
+    "spread_drop_clip": -0.05013420184453328
+  },
+  {
+    "prompt_id": "eval_cardinal_1",
+    "species_slug": "cardinal",
+    "reward_clip_gain_l14": -0.009374141693115234,
+    "reward_clip_gain_b32": -0.004721164703369141,
+    "diversity_drop_lpips": 0.17871595919132233,
+    "spread_drop_clip": -0.02994145949681601
+  },
+  {
+    "prompt_id": "eval_cardinal_2",
+    "species_slug": "cardinal",
+    "reward_clip_gain_l14": 0.004411458969116211,
+    "reward_clip_gain_b32": -0.003889322280883789,
+    "diversity_drop_lpips": 0.12919515371322632,
+    "spread_drop_clip": -0.06641844908396402
+  },
+  {
+    "prompt_id": "eval_indigo_bunting_0",
+    "species_slug": "indigo_bunting",
+    "reward_clip_gain_l14": -0.048243165016174316,
+    "reward_clip_gain_b32": -0.049500465393066406,
+    "diversity_drop_lpips": 0.1268011828263601,
+    "spread_drop_clip": -0.030055105686187744
+  },
+  {
+    "prompt_id": "eval_indigo_bunting_1",
+    "species_slug": "indigo_bunting",
+    "reward_clip_gain_l14": -0.0558735728263855,
+    "reward_clip_gain_b32": -0.07120317220687866,
+    "diversity_drop_lpips": 0.1801107724507649,
+    "spread_drop_clip": -0.031658440828323364
+  },
+  {
+    "prompt_id": "eval_indigo_bunting_2",
+    "species_slug": "indigo_bunting",
+    "reward_clip_gain_l14": -0.03970271348953247,
+    "reward_clip_gain_b32": -0.056937068700790405,
+    "diversity_drop_lpips": 0.11343231797218323,
+    "spread_drop_clip": -0.010709136724472046
+  },
+  {
+    "prompt_id": "eval_painted_bunting_0",
+    "species_slug": "painted_bunting",
+    "reward_clip_gain_l14": -0.02946820855140686,
+    "reward_clip_gain_b32": -0.027234405279159546,
+    "diversity_drop_lpips": 0.25389897326628363,
+    "spread_drop_clip": 0.05517942706743876
+  },
+  {
+    "prompt_id": "eval_painted_bunting_1",
+    "species_slug": "painted_bunting",
+    "reward_clip_gain_l14": -0.017647087574005127,
+    "reward_clip_gain_b32": -0.029437541961669922,
+    "diversity_drop_lpips": 0.26887915531794226,
+    "spread_drop_clip": 0.049422373374303184
+  },
+  {
+    "prompt_id": "eval_painted_bunting_2",
+    "species_slug": "painted_bunting",
+    "reward_clip_gain_l14": -0.03744727373123169,
+    "reward_clip_gain_b32": -0.03494098782539368,
+    "diversity_drop_lpips": 0.2631670733292898,
+    "spread_drop_clip": 0.01159631212552388
+  },
+  {
+    "prompt_id": "eval_red_winged_blackbird_0",
+    "species_slug": "red_winged_blackbird",
+    "reward_clip_gain_l14": -0.03338909149169922,
+    "reward_clip_gain_b32": -0.053461432456970215,
+    "diversity_drop_lpips": 0.1505151391029358,
+    "spread_drop_clip": -0.047364572683970124
+  },
+  {
+    "prompt_id": "eval_red_winged_blackbird_1",
+    "species_slug": "red_winged_blackbird",
+    "reward_clip_gain_l14": -0.03407108783721924,
+    "reward_clip_gain_b32": -0.06455054879188538,
+    "diversity_drop_lpips": 0.150197943051656,
+    "spread_drop_clip": -0.02531598011652629
+  },
+  {
+    "prompt_id": "eval_red_winged_blackbird_2",
+    "species_slug": "red_winged_blackbird",
+    "reward_clip_gain_l14": -0.04701906442642212,
+    "reward_clip_gain_b32": -0.06048858165740967,
+    "diversity_drop_lpips": 0.18761035799980164,
+    "spread_drop_clip": -0.005539973576863616
+  },
+  {
+    "prompt_id": "eval_ruby_throated_hummingbird_0",
+    "species_slug": "ruby_throated_hummingbird",
+    "reward_clip_gain_l14": -0.024605274200439453,
+    "reward_clip_gain_b32": -0.020182788372039795,
+    "diversity_drop_lpips": 0.15947183966636658,
+    "spread_drop_clip": 0.08339783549308775
+  },
+  {
+    "prompt_id": "eval_ruby_throated_hummingbird_1",
+    "species_slug": "ruby_throated_hummingbird",
+    "reward_clip_gain_l14": -0.039830148220062256,
+    "reward_clip_gain_b32": -0.022999048233032227,
+    "diversity_drop_lpips": 0.10281158487002051,
+    "spread_drop_clip": 0.07336852947870891
+  },
+  {
+    "prompt_id": "eval_ruby_throated_hummingbird_2",
+    "species_slug": "ruby_throated_hummingbird",
+    "reward_clip_gain_l14": -0.04024280607700348,
+    "reward_clip_gain_b32": -0.03018331527709961,
+    "diversity_drop_lpips": 0.17202969888846087,
+    "spread_drop_clip": 0.07730819781621297
+  }
+]
