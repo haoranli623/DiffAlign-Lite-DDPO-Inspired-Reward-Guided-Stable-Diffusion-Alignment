@@ -7,43 +7,45 @@ scripts/__pycache__/
 src/__pycache__/
 third_party/__pycache__/
 
-# Large local data
+# Local datasets and model caches.
 data/raw/
 data/processed/
 
-# Generated samples are large and reproducible from saved manifests/adapters
+# Generated image samples and model weights are reproducible and too large for git.
 outputs/samples/
-
-# Ignore checkpoints by default, then whitelist final artifacts
 outputs/checkpoints/
-!outputs/checkpoints/lora_baseline_rerun/
-outputs/checkpoints/lora_baseline_rerun/*
-!outputs/checkpoints/lora_baseline_rerun/final_adapter/
-!outputs/checkpoints/lora_baseline_rerun/final_adapter/pytorch_lora_weights.safetensors
-!outputs/checkpoints/lora_baseline_rerun/run_config.json
-!outputs/checkpoints/lora_baseline_rerun/train_metrics.jsonl
+*.safetensors
+*.bin
+*.pt
 
-!outputs/checkpoints/reward_guided_v1_full/
-outputs/checkpoints/reward_guided_v1_full/*
-!outputs/checkpoints/reward_guided_v1_full/final_adapter/
-!outputs/checkpoints/reward_guided_v1_full/final_adapter/pytorch_lora_weights.safetensors
-!outputs/checkpoints/reward_guided_v1_full/run_config.json
-
-# Keep final evaluation and reward logs
-outputs/metrics/
+# Keep compact metric summaries and logs, but not generated preview grids.
+outputs/metrics/*
+!outputs/metrics/
 !outputs/metrics/evaluation/
 !outputs/metrics/evaluation/**
+!outputs/metrics/evaluation_grpo_v2_compare/
+!outputs/metrics/evaluation_grpo_v2_compare/**
+!outputs/metrics/grpo_v2/
+!outputs/metrics/grpo_v2/
+!outputs/metrics/grpo_v2/reward_metrics.jsonl
+!outputs/metrics/reward_guided_v1_full/
 !outputs/metrics/reward_guided_v1_full/
 !outputs/metrics/reward_guided_v1_full/reward_metrics.jsonl
+outputs/metrics/**/preview_grid.png
 
-outputs/plots/
+# Keep only small diagnostic plots in git; large qualitative sheets are local artifacts.
+outputs/plots/*
+!outputs/plots/
 !outputs/plots/evaluation/
-!outputs/plots/evaluation/**
+!outputs/plots/evaluation/metric_comparison.png
+!outputs/plots/evaluation/alignment_vs_diversity.png
+!outputs/plots/evaluation_grpo_v2_compare/
+!outputs/plots/evaluation_grpo_v2_compare/metric_comparison.png
+!outputs/plots/evaluation_grpo_v2_compare/alignment_vs_diversity.png
+outputs/plots/**/qualitative_comparison_grid.png
+outputs/plots/**/reward_hacking_sheet.png
 
-# Keep only the key final logs
+# Keep only key terminal logs.
 logs/
 !logs/lora_baseline_rerun.log
 !logs/reward_guided_v1_full.log
-
-*.bin
-*.pt

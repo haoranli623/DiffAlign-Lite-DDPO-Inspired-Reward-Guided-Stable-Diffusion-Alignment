@@ -27,6 +27,10 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True)
     parser.add_argument("--runs", nargs="+", required=True)
+    parser.add_argument("--eval_name", default="evaluation")
+    parser.add_argument("--pretrained_run", default="eval_pretrained")
+    parser.add_argument("--baseline_run", default="eval_lora")
+    parser.add_argument("--reward_run", default="eval_reward_guided")
     return parser.parse_args()
 
 
@@ -34,8 +38,8 @@ def main() -> None:
     args = parse_args()
     config = load_yaml(args.config)
     output_root = Path(config["evaluation"]["output_root"])
-    metrics_root = ensure_dir(output_root / "metrics" / "evaluation")
-    plot_root = ensure_dir(output_root / "plots" / "evaluation")
+    metrics_root = ensure_dir(output_root / "metrics" / args.eval_name)
+    plot_root = ensure_dir(output_root / "plots" / args.eval_name)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     clip_primary = ClipRewardScorer(config["metrics"]["clip_model_id"], device)
@@ -127,31 +131,56 @@ def main() -> None:
     plt.savefig(plot_root / "alignment_vs_diversity.png")
     plt.close()
 
-    if len(args.runs) >= 3:
-        baseline_rows = {row["prompt_id"]: row for row in run_rows_map.get("eval_lora", [])}
-        reward_rows = {row["prompt_id"]: row for row in run_rows_map.get("eval_reward_guided", [])}
+    if len(args.runs) >= 2 and args.baseline_run in run_rows_map and args.reward_run in run_rows_map:
+        baseline_rows = {row["prompt_id"]: row for row in run_rows_map.get(args.baseline_run, [])}
+        reward_rows = {row["prompt_id"]: row for row in run_rows_map.get(args.reward_run, [])}
         score_rows = []
         for prompt_id, reward_row in reward_rows.items():
             if prompt_id not in baseline_rows:
                 continue
             baseline_row = baseline_rows[prompt_id]
+            training_reward_gain = reward_row["clip_b32"] - baseline_row["clip_b32"]
+            heldout_clip_gain = reward_row["clip_l14"] - baseline_row["clip_l14"]
+            diversity_drop = baseline_row["lpips_diversity_at4"] - reward_row["lpips_diversity_at4"]
+            spread_drop = baseline_row["clip_image_spread_at4"] - reward_row["clip_image_spread_at4"]
+            heldout_clip_drop = -heldout_clip_gain
+            independent_quality_falls = heldout_clip_gain < 0.0 or diversity_drop > 0.0 or spread_drop > 0.0
             score_rows.append(
                 {
                     "prompt_id": prompt_id,
                     "species_slug": reward_row["species_slug"],
-                    "reward_clip_gain_l14": reward_row["clip_l14"] - baseline_row["clip_l14"],
-                    "reward_clip_gain_b32": reward_row["clip_b32"] - baseline_row["clip_b32"],
-                    "diversity_drop_lpips": baseline_row["lpips_diversity_at4"] - reward_row["lpips_diversity_at4"],
-                    "spread_drop_clip": baseline_row["clip_image_spread_at4"] - reward_row["clip_image_spread_at4"],
+                    "baseline_run": args.baseline_run,
+                    "reward_run": args.reward_run,
+                    "training_reward_model": config["metrics"]["clip_model_id"],
+                    "heldout_clip_model": config["metrics"]["heldout_clip_model_id"],
+                    "training_reward_gain_clip_b32": training_reward_gain,
+                    "heldout_clip_gain_l14": heldout_clip_gain,
+                    "heldout_clip_drop_l14": heldout_clip_drop,
+                    "diversity_drop_lpips": diversity_drop,
+                    "spread_drop_clip": spread_drop,
+                    "independent_quality_falls": independent_quality_falls,
+                    "is_reward_hacking_candidate": training_reward_gain > 0.0 and independent_quality_falls,
+                    # Backward-compatible aliases for older report readers.
+                    "reward_clip_gain_b32": training_reward_gain,
+                    "reward_clip_gain_l14": heldout_clip_gain,
                 }
             )
-        score_df = pd.DataFrame(score_rows).sort_values(
-            by=["reward_clip_gain_l14", "diversity_drop_lpips"], ascending=[False, False]
-        )
+        score_df = pd.DataFrame(score_rows)
+        if not score_df.empty:
+            score_df = score_df.sort_values(
+                by=[
+                    "is_reward_hacking_candidate",
+                    "training_reward_gain_clip_b32",
+                    "heldout_clip_drop_l14",
+                    "diversity_drop_lpips",
+                    "spread_drop_clip",
+                ],
+                ascending=[False, False, False, False, False],
+            )
         score_df.to_csv(metrics_root / "reward_hacking_candidates.csv", index=False)
-        dump_json(score_rows, metrics_root / "reward_hacking_candidates.json")
+        dump_json(score_df.to_dict(orient="records"), metrics_root / "reward_hacking_candidates.json")
 
-        target_runs = ["eval_pretrained", "eval_lora", "eval_reward_guided"]
+        target_runs = [run_name for run_name in args.runs if run_name in sample_rows_map]
         if all(run in sample_rows_map for run in target_runs):
             # Cross-model comparison grid using the first seed for the first 4 prompts.
             image_paths = []
@@ -175,41 +204,46 @@ def main() -> None:
                 image_paths,
                 labels,
                 str(plot_root / "qualitative_comparison_grid.png"),
-                columns=3,
+                columns=len(target_runs),
             )
 
-            # Reward-hacking sheet: prompts with strongest CLIP gain and diversity drop.
-            failure_candidates = score_df.sort_values(
-                by=["reward_clip_gain_l14", "diversity_drop_lpips"], ascending=[False, False]
-            ).head(4)
-            failure_image_paths = []
-            failure_labels = []
-            for _, candidate in failure_candidates.iterrows():
-                prompt_id = candidate["prompt_id"]
-                for run_name in ["eval_lora", "eval_reward_guided"]:
-                    row = next(
-                        (
-                            sample
-                            for sample in sample_rows_map[run_name]
-                            if sample["prompt_id"] == prompt_id and sample["seed"] == int(config["evaluation"]["seed_start"])
-                        ),
-                        None,
-                    )
-                    if row is None:
-                        continue
-                    failure_image_paths.append(row["image_path"])
-                    if run_name == "eval_lora":
-                        failure_labels.append(f"lora\n{prompt_id}")
-                    else:
-                        failure_labels.append(
-                            f"reward\n{prompt_id}\nclip+={candidate['reward_clip_gain_l14']:.3f}\nlpips-={candidate['diversity_drop_lpips']:.3f}"
+            # Reward-hacking sheet: prompts where training reward rises while an
+            # independent metric falls. If none meet the strict criterion, this
+            # still shows the highest-risk diagnostic rows by training reward gain.
+            if not score_df.empty:
+                failure_candidates = score_df.head(4)
+                failure_image_paths = []
+                failure_labels = []
+                for _, candidate in failure_candidates.iterrows():
+                    prompt_id = candidate["prompt_id"]
+                    for run_name in [args.baseline_run, args.reward_run]:
+                        row = next(
+                            (
+                                sample
+                                for sample in sample_rows_map[run_name]
+                                if sample["prompt_id"] == prompt_id
+                                and sample["seed"] == int(config["evaluation"]["seed_start"])
+                            ),
+                            None,
                         )
-            make_image_grid(
-                failure_image_paths,
-                failure_labels,
-                str(plot_root / "reward_hacking_sheet.png"),
-                columns=2,
-            )
+                        if row is None:
+                            continue
+                        failure_image_paths.append(row["image_path"])
+                        if run_name == args.baseline_run:
+                            failure_labels.append(f"baseline\n{prompt_id}")
+                        else:
+                            failure_labels.append(
+                                f"reward\n{prompt_id}\nB32+={candidate['training_reward_gain_clip_b32']:.3f}\n"
+                                f"L14+={candidate['heldout_clip_gain_l14']:.3f}\n"
+                                f"lpips-={candidate['diversity_drop_lpips']:.3f}"
+                            )
+                if failure_image_paths:
+                    make_image_grid(
+                        failure_image_paths,
+                        failure_labels,
+                        str(plot_root / "reward_hacking_sheet.png"),
+                        columns=2,
+                    )
 
     print(summary_df.to_string(index=False))
 

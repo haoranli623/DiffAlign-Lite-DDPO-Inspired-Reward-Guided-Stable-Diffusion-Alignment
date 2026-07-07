@@ -1,0 +1,7 @@
+{
+  "run_name": "eval_pretrained",
+  "clip_b32": 0.3403492942452431,
+  "clip_l14": 0.2900356228152911,
+  "lpips_diversity_at4": 0.7359174204369388,
+  "clip_image_spread_at4": 0.07347685885098246
+}

@@ -1,0 +1,7 @@
+{
+  "run_name": "eval_reward_guided_v2",
+  "clip_b32": 0.33985422427455586,
+  "clip_l14": 0.2985485966006915,
+  "lpips_diversity_at4": 0.7640520346661409,
+  "clip_image_spread_at4": 0.0970726100107034
+}
